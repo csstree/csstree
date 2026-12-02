@@ -589,9 +589,9 @@
             }
         }
     },
-    "don't parse nested rule when it not started with &": {
+    "a type selector can start a nested rule": {
         "source": ".foo{ .bar & { color: green; }; div:hover { color: red; } }",
-        "generate": ".foo{.bar & { color: green; };div:hover { color: red; }}",
+        "generate": ".foo{.bar & { color: green; };div:hover{color:red}}",
         "ast": {
             "type": "Rule",
             "prelude": {
@@ -616,12 +616,44 @@
                         "value": ".bar & { color: green; };"
                     },
                     {
-                        "type": "Declaration",
-                        "important": false,
-                        "property": "div",
-                        "value": {
-                            "type": "Raw",
-                            "value": "hover { color: red; }"
+                        "type": "Rule",
+                        "prelude": {
+                            "type": "SelectorList",
+                            "children": [
+                                {
+                                    "type": "Selector",
+                                    "children": [
+                                        {
+                                            "type": "TypeSelector",
+                                            "name": "div"
+                                        },
+                                        {
+                                            "type": "PseudoClassSelector",
+                                            "name": "hover",
+                                            "children": null
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "block": {
+                            "type": "Block",
+                            "children": [
+                                {
+                                    "type": "Declaration",
+                                    "important": false,
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Value",
+                                        "children": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "red"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
                         }
                     }
                 ]
