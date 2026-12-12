@@ -9,6 +9,14 @@
         "sourceType": "module"
     },
     "ignorePatterns": ["dist"],
+    "overrides": [
+        {
+            "files": ["lib/data-patch.js"],
+            "rules": {
+                "quotes": 0
+            }
+        }
+    ],
     "rules": {
         "no-duplicate-case": 2,
         "no-undef": 2,

@@ -4,9 +4,10 @@ import data from 'mdn-data/css/index.js';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const patchFilename = path.join(__dirname, '../data/patch.json');
+const patchFilename = path.join(__dirname, '../lib/data-patch.js');
 const currentContent = fs.readFileSync(patchFilename, 'utf8').replace(/\r\n/g, '\n');
-const csstreePatch = JSON.parse(currentContent);
+// the patch is a JSON object exported as an ES module, so bundlers inline it without a runtime require()
+const csstreePatch = JSON.parse(currentContent.replace(/^export default /, '').replace(/;\n$/, ''));
 const checkUpdatesNeeded = process.argv[2] === '--lint';
 
 function checkSection(section, mdnDataSection = section) {
@@ -35,7 +36,7 @@ function checkSection(section, mdnDataSection = section) {
 checkSection('properties');
 checkSection('types', 'syntaxes');
 
-const newContent = JSON.stringify(csstreePatch, null, 4) + '\n';
+const newContent = 'export default ' + JSON.stringify(csstreePatch, null, 4) + ';\n';
 
 if (newContent !== currentContent) {
     if (checkUpdatesNeeded) {
