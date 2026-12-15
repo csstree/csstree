@@ -555,6 +555,14 @@
             "comment": "missed; https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-mask-box-image",
             "syntax": "repeat | stretch | round"
         },
+        "circle()": {
+            "comment": "mdn-data uses <radial-size> here, which rejects a single percentage radius and accepts two radii; per CSS Shapes, circle() takes a single <shape-radius> https://developer.mozilla.org/en-US/docs/Web/CSS/basic-shape#circle",
+            "syntax": "circle( [ <length-percentage [0,∞]> | closest-side | farthest-side | closest-corner | farthest-corner ]? [ at <position> ]? )"
+        },
+        "ellipse()": {
+            "comment": "mdn-data uses <radial-size> here, which accepts a single radius; per CSS Shapes, ellipse() takes exactly two <shape-radius> values or none https://developer.mozilla.org/en-US/docs/Web/CSS/basic-shape#ellipse",
+            "syntax": "ellipse( [ [ <length-percentage [0,∞]> | closest-side | farthest-side | closest-corner | farthest-corner ]{2} ]? [ at <position> ]? )"
+        },
         "-ms-filter-function-list": {
             "comment": "https://developer.mozilla.org/en-US/docs/Web/CSS/-ms-filter",
             "syntax": "<-ms-filter-function>+"
