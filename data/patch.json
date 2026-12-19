@@ -147,6 +147,13 @@
             "comment": "misssed old syntax implemented in IE; https://www.w3.org/TR/css-text-4/#hyphenate-line-limits",
             "syntax": "none | always | column | page | spread"
         },
+        "-webkit-app-region": {
+            "comment": "Chromium alias of app-region, used for draggable regions in Electron",
+            "references": [
+                "https://chromium.googlesource.com/chromium/src/+/e93b2e1fa7d44d3fa5f15220d86b18cf5998db4d/third_party/blink/renderer/core/css/css_properties.json5"
+            ],
+            "syntax": "none | drag | no-drag"
+        },
         "-webkit-appearance": {
             "comment": "webkit specific keywords",
             "references": [

@@ -1,0 +1,17 @@
+{
+    "-webkit-app-region": {
+        "property": "-webkit-app-region",
+        "valid": [
+            "none",
+            "drag",
+            "no-drag",
+            "initial"
+        ],
+        "invalid": [
+            "move",
+            "auto",
+            "drag no-drag",
+            "\"drag\""
+        ]
+    }
+}
