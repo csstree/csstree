@@ -141,6 +141,116 @@
             ]
         }
     },
+    "equals sign": [
+        {
+            "source": "(foo=100px)",
+            "ast": {
+                "type": "Condition",
+                "kind": "media",
+                "children": [
+                    {
+                        "type": "FeatureRange",
+                        "kind": "media",
+                        "left": {
+                            "type": "Identifier",
+                            "name": "foo"
+                        },
+                        "leftComparison": "=",
+                        "middle": {
+                            "type": "Dimension",
+                            "value": "100",
+                            "unit": "px"
+                        },
+                        "rightComparison": null,
+                        "right": null
+                    }
+                ]
+            }
+        },
+        {
+            "source": "(foo = 100px)",
+            "generate": "(foo=100px)",
+            "ast": {
+                "type": "Condition",
+                "kind": "media",
+                "children": [
+                    {
+                        "type": "FeatureRange",
+                        "kind": "media",
+                        "left": {
+                            "type": "Identifier",
+                            "name": "foo"
+                        },
+                        "leftComparison": "=",
+                        "middle": {
+                            "type": "Dimension",
+                            "value": "100",
+                            "unit": "px"
+                        },
+                        "rightComparison": null,
+                        "right": null
+                    }
+                ]
+            }
+        },
+        {
+            "source": "(100px=foo)",
+            "ast": {
+                "type": "Condition",
+                "kind": "media",
+                "children": [
+                    {
+                        "type": "FeatureRange",
+                        "kind": "media",
+                        "left": {
+                            "type": "Dimension",
+                            "value": "100",
+                            "unit": "px"
+                        },
+                        "leftComparison": "=",
+                        "middle": {
+                            "type": "Identifier",
+                            "name": "foo"
+                        },
+                        "rightComparison": null,
+                        "right": null
+                    }
+                ]
+            }
+        },
+        {
+            "source": "(foo = 16 / 9)",
+            "generate": "(foo=16/9)",
+            "ast": {
+                "type": "Condition",
+                "kind": "media",
+                "children": [
+                    {
+                        "type": "FeatureRange",
+                        "kind": "media",
+                        "left": {
+                            "type": "Identifier",
+                            "name": "foo"
+                        },
+                        "leftComparison": "=",
+                        "middle": {
+                            "type": "Ratio",
+                            "left": {
+                                "type": "Number",
+                                "value": "16"
+                            },
+                            "right": {
+                                "type": "Number",
+                                "value": "9"
+                            }
+                        },
+                        "rightComparison": null,
+                        "right": null
+                    }
+                ]
+            }
+        }
+    ],
     "full form": {
         "source": "(100px<bar<200px)",
         "ast": {
@@ -460,6 +570,16 @@
             "source": "(foo > 123 123)",
             "offset": "           ^",
             "error": "Expected \"<\", \">\", \"=\" or \")\""
+        },
+        {
+            "source": "(foo = )",
+            "offset": "       ^",
+            "error": "Number, dimension, ratio or identifier is expected"
+        },
+        {
+            "source": "(foo == 1)",
+            "offset": "      ^",
+            "error": "Number, dimension, ratio or identifier is expected"
         }
     ]
 }
