@@ -163,11 +163,114 @@
             ]
         }
     },
+    "forgiving selector list": [
+        {
+            "source": ":where(..invalid, #a)",
+            "generate": ":where(..invalid,#a)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "where",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": "..invalid"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "IdSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":where(123, .valid)",
+            "generate": ":where(123,.valid)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "where",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": "123"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "valid"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":where(, .a, , .b, )",
+            "generate": ":where(,.a,,.b,)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "where",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
     "error": [
         {
             "source": ":where(.a{)",
             "offset": "         ^",
-            "error": "\")\" is expected"
+            "error": "Unexpected input"
         },
         {
             "source": ":where(,.b)",
@@ -187,7 +290,7 @@
         {
             "source": ":where(.a,.b{)",
             "offset": "            ^",
-            "error": "\")\" is expected"
+            "error": "Unexpected input"
         },
         {
             "source": ":where(var(--test))",
