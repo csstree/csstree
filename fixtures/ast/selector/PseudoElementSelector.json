@@ -35,5 +35,51 @@
                 }
             ]
         }
-    }
+    },
+    "empty functional pseudo element": [
+        {
+            "source": "::slotted()",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "slotted",
+                "children": []
+            }
+        },
+        {
+            "source": "::slotted( )",
+            "generate": "::slotted()",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "slotted",
+                "children": []
+            }
+        },
+        {
+            "source": "::view-transition-group( )",
+            "generate": "::view-transition-group()",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "view-transition-group",
+                "children": []
+            }
+        },
+        {
+            "source": "::highlight(/* comment */)",
+            "generate": "::highlight()",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "highlight",
+                "children": []
+            }
+        },
+        {
+            "source": "::highlight( /* comment */ )",
+            "generate": "::highlight()",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "highlight",
+                "children": []
+            }
+        }
+    ]
 }
