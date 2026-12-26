@@ -67,6 +67,61 @@
             ]
         }
     },
+    "empty functional pseudo class": [
+        {
+            "source": ":is()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": []
+            }
+        },
+        {
+            "source": ":is( )",
+            "generate": ":is()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": []
+            }
+        },
+        {
+            "source": ":where(/* comment */)",
+            "generate": ":where()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "where",
+                "children": []
+            }
+        },
+        {
+            "source": ":is( /* comment */ )",
+            "generate": ":is()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": []
+            }
+        },
+        {
+            "source": ":unknown( )",
+            "generate": ":unknown()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "unknown",
+                "children": []
+            }
+        },
+        {
+            "source": ":unknown(/* comment */)",
+            "generate": ":unknown()",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "unknown",
+                "children": []
+            }
+        }
+    ],
     "pseudo element :before": {
         "source": ":before",
         "ast": {
