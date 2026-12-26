@@ -35,5 +35,56 @@
                 }
             ]
         }
-    }
+    },
+    "escaped functional pseudo element": [
+        {
+            "source": "::\\slotted(div)",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "\\slotted",
+                "children": [
+                    {
+                        "type": "Selector",
+                        "children": [
+                            {
+                                "type": "TypeSelector",
+                                "name": "div"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": "::\\73 lotted(div)",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "\\73 lotted",
+                "children": [
+                    {
+                        "type": "Selector",
+                        "children": [
+                            {
+                                "type": "TypeSelector",
+                                "name": "div"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": "::\\unknown(1 + 2)",
+            "ast": {
+                "type": "PseudoElementSelector",
+                "name": "\\unknown",
+                "children": [
+                    {
+                        "type": "Raw",
+                        "value": "1 + 2"
+                    }
+                ]
+            }
+        }
+    ]
 }

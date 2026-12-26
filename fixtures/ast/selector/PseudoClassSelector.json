@@ -106,5 +106,127 @@
             "name": "first-line",
             "children": null
         }
-    }
+    },
+    "escaped functional pseudo class": [
+        {
+            "source": ":\\is(#a, .b)",
+            "generate": ":\\is(#a,.b)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "\\is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "IdSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":\\69 s(#a, .b)",
+            "generate": ":\\69 s(#a,.b)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "\\69 s",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "IdSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":\\49 S(.a)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "\\49 S",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":\\6e th-child(2n+1)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "\\6e th-child",
+                "children": [
+                    {
+                        "type": "Nth",
+                        "nth": {
+                            "type": "AnPlusB",
+                            "a": "2",
+                            "b": "1"
+                        },
+                        "selector": null
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":\\unknown(1 + 2)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "\\unknown",
+                "children": [
+                    {
+                        "type": "Raw",
+                        "value": "1 + 2"
+                    }
+                ]
+            }
+        }
+    ]
 }
