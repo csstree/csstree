@@ -163,11 +163,278 @@
             ]
         }
     },
+    "forgiving selector list": [
+        {
+            "source": ":is(123, .valid)",
+            "generate": ":is(123,.valid)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": "123"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "valid"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(.a, 123, .b)",
+            "generate": ":is(.a,123,.b)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Raw",
+                                "value": "123"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(123)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": "123"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(div @bad, span)",
+            "generate": ":is(div @bad,span)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": "div @bad"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "TypeSelector",
+                                        "name": "span"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(.a{}, .b)",
+            "generate": ":is(.a{},.b)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": ".a{}"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(:not(123, .x), .valid)",
+            "generate": ":is(:not(123, .x),.valid)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": ":not(123, .x)"
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "valid"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(:is(123, .a), .b)",
+            "generate": ":is(:is(123,.a),.b)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "PseudoClassSelector",
+                                        "name": "is",
+                                        "children": [
+                                            {
+                                                "type": "SelectorList",
+                                                "children": [
+                                                    {
+                                                        "type": "Raw",
+                                                        "value": "123"
+                                                    },
+                                                    {
+                                                        "type": "Selector",
+                                                        "children": [
+                                                            {
+                                                                "type": "ClassSelector",
+                                                                "name": "a"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "source": ":is(, .a, , .b, )",
+            "generate": ":is(,.a,,.b,)",
+            "ast": {
+                "type": "PseudoClassSelector",
+                "name": "is",
+                "children": [
+                    {
+                        "type": "SelectorList",
+                        "children": [
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "a"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            },
+                            {
+                                "type": "Selector",
+                                "children": [
+                                    {
+                                        "type": "ClassSelector",
+                                        "name": "b"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "Raw",
+                                "value": ""
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
     "error": [
         {
             "source": ":is(.a{)",
             "offset": "      ^",
-            "error": "\")\" is expected"
+            "error": "Unexpected input"
         },
         {
             "source": ":is(,.b)",
@@ -187,7 +454,7 @@
         {
             "source": ":is(.a,.b{)",
             "offset": "         ^",
-            "error": "\")\" is expected"
+            "error": "Unexpected input"
         },
         {
             "source": ":is(var(--test))",
