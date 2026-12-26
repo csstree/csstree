@@ -1,0 +1,135 @@
+{
+    "basic": {
+        "source": "::cue(b)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "TypeSelector",
+                            "name": "b"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "no argument": {
+        "source": "::cue",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue",
+            "children": null
+        }
+    },
+    "empty argument": {
+        "source": "::cue()",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue",
+            "children": []
+        }
+    },
+    "compound selector": {
+        "source": "::cue(v[voice=\"Esme\"])",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "TypeSelector",
+                            "name": "v"
+                        },
+                        {
+                            "type": "AttributeSelector",
+                            "name": {
+                                "type": "Identifier",
+                                "name": "voice"
+                            },
+                            "matcher": "=",
+                            "value": {
+                                "type": "String",
+                                "value": "Esme"
+                            },
+                            "flags": null
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "spaces around selector": {
+        "source": "::cue(  .a.b  )",
+        "generate": "::cue(.a.b)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "ClassSelector",
+                            "name": "a"
+                        },
+                        {
+                            "type": "ClassSelector",
+                            "name": "b"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "should be case insensitive": {
+        "source": "::CuE(.a)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "CuE",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "ClassSelector",
+                            "name": "a"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "error": [
+        {
+            "source": "::cue(.a{)",
+            "offset": "        ^",
+            "error": "\")\" is expected"
+        },
+        {
+            "source": "::cue(,.b)",
+            "offset": "      ^",
+            "error": "Selector is expected"
+        },
+        {
+            "source": "::cue(.a,)",
+            "offset": "        ^",
+            "error": "\")\" is expected"
+        },
+        {
+            "source": "::cue(var(--test))",
+            "offset": "      ^",
+            "error": "Selector is expected"
+        },
+        {
+            "source": "::cue(foo,bar)",
+            "offset": "         ^",
+            "error": "\")\" is expected"
+        }
+    ]
+}

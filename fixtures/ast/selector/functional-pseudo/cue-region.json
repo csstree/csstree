@@ -1,0 +1,100 @@
+{
+    "basic": {
+        "source": "::cue-region(#scroll)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue-region",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "IdSelector",
+                            "name": "scroll"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "no argument": {
+        "source": "::cue-region",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue-region",
+            "children": null
+        }
+    },
+    "empty argument": {
+        "source": "::cue-region()",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue-region",
+            "children": []
+        }
+    },
+    "spaces around selector": {
+        "source": "::cue-region(  #scroll  )",
+        "generate": "::cue-region(#scroll)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "cue-region",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "IdSelector",
+                            "name": "scroll"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "should be case insensitive": {
+        "source": "::CuE-ReGiOn(#scroll)",
+        "ast": {
+            "type": "PseudoElementSelector",
+            "name": "CuE-ReGiOn",
+            "children": [
+                {
+                    "type": "Selector",
+                    "children": [
+                        {
+                            "type": "IdSelector",
+                            "name": "scroll"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "error": [
+        {
+            "source": "::cue-region(.a{)",
+            "offset": "               ^",
+            "error": "\")\" is expected"
+        },
+        {
+            "source": "::cue-region(,.b)",
+            "offset": "             ^",
+            "error": "Selector is expected"
+        },
+        {
+            "source": "::cue-region(.a,)",
+            "offset": "               ^",
+            "error": "\")\" is expected"
+        },
+        {
+            "source": "::cue-region(var(--test))",
+            "offset": "             ^",
+            "error": "Selector is expected"
+        },
+        {
+            "source": "::cue-region(foo,bar)",
+            "offset": "                ^",
+            "error": "\")\" is expected"
+        }
+    ]
+}
