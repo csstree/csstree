@@ -79,6 +79,154 @@
             ]
         }
     },
+    "column combinator": {
+        "source": "a||b",
+        "ast": {
+            "type": "Selector",
+            "children": [
+                {
+                    "type": "TypeSelector",
+                    "name": "a"
+                },
+                {
+                    "type": "Combinator",
+                    "name": "||"
+                },
+                {
+                    "type": "TypeSelector",
+                    "name": "b"
+                }
+            ]
+        }
+    },
+    "column combinator with class and spaces": {
+        "source": "col.selected || td",
+        "generate": "col.selected||td",
+        "ast": {
+            "type": "Selector",
+            "children": [
+                {
+                    "type": "TypeSelector",
+                    "name": "col"
+                },
+                {
+                    "type": "ClassSelector",
+                    "name": "selected"
+                },
+                {
+                    "type": "Combinator",
+                    "name": "||"
+                },
+                {
+                    "type": "TypeSelector",
+                    "name": "td"
+                }
+            ]
+        }
+    },
+    "column combinator with universal selector": {
+        "source": "*||td",
+        "ast": {
+            "type": "Selector",
+            "children": [
+                {
+                    "type": "TypeSelector",
+                    "name": "*"
+                },
+                {
+                    "type": "Combinator",
+                    "name": "||"
+                },
+                {
+                    "type": "TypeSelector",
+                    "name": "td"
+                }
+            ]
+        }
+    },
+    "column combinator with namespaces": [
+        {
+            "source": "ns|a||b",
+            "ast": {
+                "type": "Selector",
+                "children": [
+                    {
+                        "type": "TypeSelector",
+                        "name": "ns|a"
+                    },
+                    {
+                        "type": "Combinator",
+                        "name": "||"
+                    },
+                    {
+                        "type": "TypeSelector",
+                        "name": "b"
+                    }
+                ]
+            }
+        },
+        {
+            "source": "a||ns|b",
+            "ast": {
+                "type": "Selector",
+                "children": [
+                    {
+                        "type": "TypeSelector",
+                        "name": "a"
+                    },
+                    {
+                        "type": "Combinator",
+                        "name": "||"
+                    },
+                    {
+                        "type": "TypeSelector",
+                        "name": "ns|b"
+                    }
+                ]
+            }
+        },
+        {
+            "source": "a || |b",
+            "generate": "a|||b",
+            "ast": {
+                "type": "Selector",
+                "children": [
+                    {
+                        "type": "TypeSelector",
+                        "name": "a"
+                    },
+                    {
+                        "type": "Combinator",
+                        "name": "||"
+                    },
+                    {
+                        "type": "TypeSelector",
+                        "name": "|b"
+                    }
+                ]
+            }
+        },
+        {
+            "source": "|a||b",
+            "ast": {
+                "type": "Selector",
+                "children": [
+                    {
+                        "type": "TypeSelector",
+                        "name": "|a"
+                    },
+                    {
+                        "type": "Combinator",
+                        "name": "||"
+                    },
+                    {
+                        "type": "TypeSelector",
+                        "name": "b"
+                    }
+                ]
+            }
+        }
+    ],
     "legacy shadow-piercing descendant combinator": {
         "source": "a/deep/b",
         "ast": {
@@ -248,6 +396,27 @@
             ]
         }
     },
+    "combinator with comments around #5": {
+        "source": "a/*test*/||/*test*/b",
+        "generate": "a||b",
+        "ast": {
+            "type": "Selector",
+            "children": [
+                {
+                    "type": "TypeSelector",
+                    "name": "a"
+                },
+                {
+                    "type": "Combinator",
+                    "name": "||"
+                },
+                {
+                    "type": "TypeSelector",
+                    "name": "b"
+                }
+            ]
+        }
+    },
     "combinator with spaces around #0": {
         "source": "a    b",
         "generate": "a b",
@@ -353,11 +522,37 @@
             ]
         }
     },
+    "combinator with spaces around #5": {
+        "source": "a  ||  b",
+        "generate": "a||b",
+        "ast": {
+            "type": "Selector",
+            "children": [
+                {
+                    "type": "TypeSelector",
+                    "name": "a"
+                },
+                {
+                    "type": "Combinator",
+                    "name": "||"
+                },
+                {
+                    "type": "TypeSelector",
+                    "name": "b"
+                }
+            ]
+        }
+    },
     "errors": [
         {
             "source": "a /deep b",
             "offset": "       ^",
             "error": "Delim \"/\" is expected"
+        },
+        {
+            "source": "a | | b",
+            "offset": "   ^",
+            "error": "Identifier or asterisk is expected"
         }
     ]
 }
